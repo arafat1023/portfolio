@@ -227,10 +227,10 @@ export const openSource: { title: string; meta: string; text: string; href: stri
 ];
 
 export const skills: [string, string][] = [
-    ["Languages", "TypeScript, JavaScript, Python; also Dart, Swift, Rust, SQL, Bash"],
+    ["Languages", "TypeScript, JavaScript, Python; also Dart, SQL, Bash"],
     ["Backend", "Node.js, Express.js, NestJS, Fastify, Flask, FastAPI"],
     ["Frontend", "React, Vue.js, Next.js, Tailwind CSS"],
-    ["Mobile & desktop", "Flutter, Electron, Tauri"],
+    ["Mobile & desktop", "Flutter, Electron"],
     ["Data", "PostgreSQL, MongoDB, Redis"],
     ["Cloud", "Azure, AWS, DigitalOcean, Oracle Cloud, Cloudflare R2"],
     ["DevOps", "GitHub Actions, Bitbucket Pipelines, Docker, Nginx, PM2, Linux"],
@@ -248,7 +248,7 @@ export const timeline: { when: string; what: string; where: string }[] = [
 
 // Private work, described by technology only.
 export const alsoBuilding =
-    "Native macOS apps in Swift, a cross-platform desktop app in Rust and Tauri, offline-first Flutter apps, and SaaS products on Fastify, PostgreSQL and Vue 3.";
+    "Offline-first Flutter apps and SaaS products on Fastify, PostgreSQL and Vue 3.";
 
 // ---------- infrastructure ----------
 
@@ -261,8 +261,8 @@ export const pipeline: { step: string; text: string; tools: string }[] = [
     },
     {
         step: "Build",
-        text: "Web bundles, Docker images, signed Flutter and Rust/Tauri release builds.",
-        tools: "Docker · Flutter · Tauri",
+        text: "Web bundles, Docker images and signed Flutter release builds.",
+        tools: "Docker · Flutter",
     },
     {
         step: "Deploy",
@@ -291,7 +291,7 @@ export const clouds: { name: string; note: string; items: string[] }[] = [
     {
         name: "AWS",
         note: "EdTech and SaaS platforms",
-        items: ["EC2", "RDS", "S3 with tenant-scoped uploads", "CloudFront", "Multi-app production hosts"],
+        items: ["EC2", "S3 with tenant-scoped uploads", "CloudFront", "Multi-app production hosts"],
     },
     {
         name: "DigitalOcean & more",
