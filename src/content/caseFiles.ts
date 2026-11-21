@@ -60,18 +60,19 @@ export const caseFiles: CaseFile[] = [
         indexDomain: "Healthcare, clinical MRI",
         indexRole: "Architecture lead",
         summary:
-            "A predictive-analytics platform for spinal disease. Clinicians upload MRI studies; the platform segments muscle tissue and computes diagnostic metrics.",
+            "FDA-regulated decision support for spinal disease. Clinicians upload a lumbar MRI study; background workers run an AI analysis pipeline on GPU servers and return spine and paraspinal-muscle measurements in a report.",
         owned: [
             "Led architecture and end-to-end development: backend services, database schemas and the Azure infrastructure that holds clinical data.",
-            "Encrypted patient data with Azure Key Vault and data encryption keys, meeting HIPAA requirements.",
-            "Built the muscle-analysis algorithms and MRI segmentation pipelines in Python.",
-            "Shipped the clinician admin portal and the end-user diagnostic app as one product.",
+            "Designed envelope encryption for patient data: an Azure Key Vault key wraps the AES-GCM data keys, the tenant is bound into each ciphertext, a blind index keeps encrypted names searchable, and a dual-write rollout migrated the live system.",
+            "Polished and fixed the client's analysis pipeline and ran it on Redis/RQ workers on Azure GPU VMs, with Socket.IO progress and a polling fallback so a missed message never leaves a study stuck.",
+            "Built the FDA verification test suite: pytest tests mapped to software requirements, an evidence report generated from real runs, and controlled-failure tests that prove the suite catches failures.",
+            "Shipped the clinician web and Electron desktop apps, direct-to-Blob DICOM uploads with file-signature checks, an audit trail, and OTP login for the patient app.",
         ],
         readouts: [
             { label: "Average analysis time", from: "7 min →", value: "<2 min" },
-            { label: "Segmentation accuracy", from: "80% →", value: "94%" },
+            { label: "Studies per hour, per server", value: "60–70" },
         ],
-        stack: "Python · Flask · PostgreSQL · Redis · Vue.js · Electron · Azure (Key Vault, Blob, Functions, ML, GPU VMs)",
+        stack: "Python · Flask · RQ · Socket.IO · PostgreSQL · Redis · Vue.js · Electron · pytest · Azure (Key Vault, Blob, Functions, ML, GPU VMs)",
     },
     {
         id: "aimate",

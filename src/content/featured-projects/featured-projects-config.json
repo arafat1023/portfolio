@@ -6,7 +6,7 @@
         "location": "Dhaka,Nerddevs",
         "demo": "https://www.sdi-global.ai/",
         "tags": ["Vuejs", "TypeScript", "Electron", "Flask", "Python", "PostgreSQL", "Azure"],
-        "description": "A predictive-analytics platform for spinal disease diagnostics. Led architecture end-to-end - backend services, database schemas, and secure Azure cloud infrastructure with Key Vault encryption for HIPAA-aligned clinical MRI data. Built the muscle-analysis and MRI-segmentation pipelines behind it.",
+        "description": "A predictive-analytics platform for spinal disease diagnostics. Led architecture end-to-end - backend services, database schemas, and secure Azure cloud infrastructure with Key Vault encryption for HIPAA-aligned clinical MRI data. Polished the client's MRI analysis pipeline and ran it on GPU workers.",
         "image": "/assets/featured-projects/tissueconnect.png",
         "jpg": "/assets/featured-projects/tissueconnect.png"
     },
