@@ -42,6 +42,8 @@
   <script>
     // Apply a saved theme before first paint so the page never flashes the wrong one.
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    // Animations run only when the visitor allows motion and the browser can reveal on scroll.
+    try { if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion"); } catch (e) {}
   </script>
 </head>
 <body>

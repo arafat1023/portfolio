@@ -629,7 +629,7 @@ section {
 .small-list {
     margin-top: 28px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
 .small-list article {
@@ -812,5 +812,478 @@ footer .wrap {
     }
     .sec-head {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* =====================================================================
+   Infrastructure section
+   ===================================================================== */
+.pipeline {
+    --node: 30px;
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    position: relative;
+}
+/* the track, node centre to last node centre */
+.pipeline::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--node) / 2);
+    left: calc(var(--node) / 2);
+    /* last node centre sits at 80% + 16px + node/2 (5 columns, 20px gaps) */
+    right: calc(20% - 16px - var(--node) / 2);
+    height: 1px;
+    background: var(--rule);
+}
+/* the packet that travels the track */
+.pipeline::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--node) / 2 - 3px);
+    left: calc(var(--node) / 2);
+    width: 36px;
+    height: 7px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, transparent, var(--signal));
+    opacity: 0;
+}
+.pipeline li {
+    position: relative;
+    min-width: 0;
+}
+.pipeline .node {
+    position: relative;
+    z-index: 1;
+    display: inline-grid;
+    place-items: center;
+    width: var(--node);
+    height: var(--node);
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--ground);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    margin-bottom: 14px;
+}
+.pipeline h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-stretch: 105%;
+    font-size: 1.15rem;
+    margin: 0 0 6px;
+}
+.pipeline p {
+    margin: 0 0 10px;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+}
+.pipeline .tools {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--signal);
+}
+
+.clouds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.cloud {
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--tab-bg);
+    background: var(--panel);
+    padding: clamp(18px, 2.6vw, 26px);
+    min-width: 0;
+}
+.cloud-note {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.cloud h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-stretch: 108%;
+    font-size: 1.4rem;
+    margin: 4px 0 12px;
+}
+.cloud ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+}
+.cloud li {
+    padding-left: 18px;
+    position: relative;
+    color: var(--ink-2);
+    font-size: 0.92rem;
+}
+.cloud li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 8px;
+    height: 1px;
+    background: var(--accent);
+}
+.infra-stats {
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.also {
+    margin: 24px 0 0;
+    padding: 16px 18px;
+    border: 1px dashed var(--rule);
+    color: var(--ink-2);
+    font-size: 0.94rem;
+}
+.also b {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =====================================================================
+   Navigation: active section + scroll progress
+   ===================================================================== */
+.bar nav a {
+    position: relative;
+    padding-block: 4px;
+    transition: color 0.2s ease;
+}
+.bar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+.bar nav a.active {
+    color: var(--ink);
+}
+.bar nav a.active::after,
+.bar nav a:hover::after {
+    transform: scaleX(1);
+}
+.progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+}
+
+/* table rows and buttons get small, quick feedback */
+.index tbody tr {
+    transition: background-color 0.2s ease;
+}
+.index tbody tr:hover {
+    background: color-mix(in srgb, var(--panel) 70%, transparent);
+}
+.btn {
+    transition: border-color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+}
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* static underline under "production"; drawn in when motion is on */
+h1 em {
+    position: relative;
+}
+h1 em::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.02em;
+    height: 0.07em;
+    background: currentColor;
+    opacity: 0.55;
+    transform-origin: left;
+}
+
+/* =====================================================================
+   Cursor spotlight on cards
+   ===================================================================== */
+.spot {
+    position: relative;
+}
+.spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--accent) 10%, transparent),
+        transparent 65%
+    );
+}
+.motion .spot:hover::after {
+    opacity: 1;
+}
+.spot.own,
+.spot.cloud {
+    transition: border-color 0.3s ease;
+}
+.motion .spot.own:hover,
+.motion .spot.cloud:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+}
+
+/* =====================================================================
+   Motion. html.motion is set in index.html only when the visitor has not
+   asked for reduced motion, so none of this runs for them.
+   ===================================================================== */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes draw {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* hero: staggered load-in */
+.motion .hero .rise,
+.motion .hero h1 .w {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+}
+.motion .hero h1 .w {
+    display: inline-block;
+}
+.motion .hero h1 em::after {
+    animation: draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0ms) + 650ms);
+}
+
+/* scroll reveal */
+.motion [data-reveal] {
+    transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+}
+.motion [data-reveal]:not(.in) {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+/* ledger: old versions get struck through, new ones arrive, row by row */
+.ledger .old {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 1px;
+}
+.motion .ledger[data-reveal]:not(.in) {
+    transform: none;
+}
+.motion .ledger .old {
+    transition: background-size 0.45s ease;
+    transition-delay: calc(300ms + var(--i, 0) * 140ms);
+}
+.motion .ledger .new {
+    display: inline-block;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    transition-delay: calc(480ms + var(--i, 0) * 140ms);
+}
+.motion .ledger:not(.in) .old {
+    background-size: 0 1px;
+}
+.motion .ledger:not(.in) .new {
+    opacity: 0;
+    transform: translateX(-6px);
+}
+.motion .ledger tr td:first-child {
+    transition: color 0.3s ease;
+    transition-delay: calc(300ms + var(--i, 0) * 140ms);
+}
+
+/* timeline dots fill in one after another */
+.motion .timeline li::before {
+    transition: background-color 0.4s ease;
+    transition-delay: calc(250ms + var(--i, 0) * 110ms);
+}
+.motion .timeline.in li::before {
+    background: var(--accent);
+}
+
+/* pipeline: a packet runs the track, each node lights as it passes */
+@keyframes packet {
+    0% {
+        left: calc(var(--node) / 2);
+        opacity: 0;
+    }
+    6% {
+        opacity: 1;
+    }
+    80% {
+        left: calc(80% + 16px + var(--node) / 2 - 36px);
+        opacity: 1;
+    }
+    88%,
+    100% {
+        left: calc(80% + 16px + var(--node) / 2 - 36px);
+        opacity: 0;
+    }
+}
+@keyframes node-lit {
+    0%,
+    100% {
+        background: var(--ground);
+        color: var(--accent);
+        box-shadow: 0 0 0 0 transparent;
+    }
+    4%,
+    14% {
+        background: var(--accent);
+        color: var(--tab-ink);
+        box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    28% {
+        background: var(--ground);
+        color: var(--accent);
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+.motion .pipeline[data-reveal]:not(.in) {
+    transform: none;
+}
+.motion .pipeline li {
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    transition-delay: calc(var(--i, 0) * 110ms);
+}
+.motion .pipeline:not(.in) li {
+    opacity: 0;
+    transform: translateY(14px);
+}
+.motion .pipeline.in::after {
+    animation: packet 5s linear 0.8s infinite;
+}
+.motion .pipeline.in .node {
+    animation: node-lit 5s linear infinite;
+    animation-delay: calc(0.8s + var(--i, 0) * 1s);
+}
+
+/* ---------- responsive for the new pieces ---------- */
+@media (max-width: 880px) {
+    .pipeline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+    .pipeline li {
+        padding-left: calc(var(--node) + 16px);
+    }
+    .pipeline .node {
+        position: absolute;
+        left: 0;
+        top: 0;
+        margin: 0;
+    }
+    .pipeline::before {
+        top: calc(var(--node) / 2);
+        bottom: 24px;
+        left: calc(var(--node) / 2);
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+    .pipeline::after,
+    .motion .pipeline.in::after {
+        display: none;
+        animation: none;
+    }
+    .clouds,
+    .infra-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .small-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .small-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* anchor jumps land below the sticky bar */
+section,
+.case,
+.compact article {
+    scroll-margin-top: 72px;
+}
+/* phones: one swipeable nav row instead of a header that wraps to three lines */
+@media (max-width: 560px) {
+    .bar .wrap {
+        gap: 8px;
+        padding-block: 10px;
+    }
+    .bar nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 18px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .bar nav::-webkit-scrollbar {
+        display: none;
+    }
+    .bar nav a {
+        white-space: nowrap;
+    }
+    section,
+    .case,
+    .compact article {
+        scroll-margin-top: 96px;
     }
 }

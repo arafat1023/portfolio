@@ -31,7 +31,7 @@ export interface CaseFile {
     status?: string;
     stack?: string;
     figure?: string;
-    link: { href: string; label: string };
+    link?: { href: string; label: string };
     compact?: boolean;
 }
 
@@ -51,10 +51,10 @@ export const EMAIL = "arafathossain847@gmail.com";
 // Order here is the order on the page (and in the index table).
 export const caseFiles: CaseFile[] = [
     {
-        id: "tissueconnect",
-        code: "TC-01",
+        id: "mri",
+        code: "MR-01",
         domain: "Healthcare",
-        title: "TissueConnect",
+        title: "Clinical MRI platform",
         role: "Architecture lead · team of 3 · Nerddevs · 2023–present",
         years: "2023–now",
         indexDomain: "Healthcare, clinical MRI",
@@ -71,8 +71,7 @@ export const caseFiles: CaseFile[] = [
             { label: "Average analysis time", from: "7 min →", value: "<2 min" },
             { label: "Segmentation accuracy", from: "80% →", value: "94%" },
         ],
-        stack: "Python · Flask · PostgreSQL · Vue.js · Electron · Azure (Key Vault, Blob, Functions)",
-        link: { href: "https://www.sdi-global.ai/", label: "sdi-global.ai" },
+        stack: "Python · Flask · PostgreSQL · Redis · Vue.js · Electron · Azure (Key Vault, Blob, Functions, ML, GPU VMs)",
     },
     {
         id: "aimate",
@@ -189,11 +188,12 @@ export const ownProjects: OwnProject[] = [
         live: true,
         paragraphs: [
             "A community dhikr tracker: tap counters, public and private rooms, streaks and live leaderboards, with offline counting that syncs later.",
-            "Flutter app on Google Play with a Next.js admin. I replaced Firebase with a NestJS REST and Socket.IO API on PostgreSQL (Prisma), porting every security rule and Cloud Function, backed by 300+ unit and end-to-end tests in CI.",
+            "Flutter app on the App Store and Google Play with a Next.js admin. I replaced Firebase with a NestJS REST and Socket.IO API on PostgreSQL (Prisma), porting every security rule and Cloud Function, backed by 300+ unit and end-to-end tests in CI.",
         ],
         chips: ["Flutter", "NestJS", "Socket.IO", "PostgreSQL", "Prisma", "Sentry"],
         links: [
             { href: "https://zikrone.com", label: "zikrone.com" },
+            { href: "https://apps.apple.com/us/app/zikr-one/id6819017504", label: "App Store" },
             { href: "https://play.google.com/store/apps/details?id=com.zikrflow.app", label: "Google Play" },
         ],
     },
@@ -205,6 +205,12 @@ export const openSource: { title: string; meta: string; text: string; href: stri
         meta: "Open source · Python",
         text: "Self-hostable voice cloning: clone a voice from a short recording, then generate Bangla or English speech in it.",
         href: "https://github.com/arafat1023/bhashavoice",
+    },
+    {
+        title: "voiceover-studio",
+        meta: "Open source · Python + ffmpeg",
+        text: "Narrated demo videos in a cloned voice, made entirely on your own machine: script and screenshots in, captioned video out.",
+        href: "https://github.com/arafat1023/voiceover-studio",
     },
     {
         title: "QueryPlayground",
@@ -221,11 +227,13 @@ export const openSource: { title: string; meta: string; text: string; href: stri
 ];
 
 export const skills: [string, string][] = [
-    ["Languages", "TypeScript, JavaScript, Python"],
-    ["Backend", "Node.js, Express.js, NestJS, Flask"],
+    ["Languages", "TypeScript, JavaScript, Python; also Dart, Swift, Rust, SQL, Bash"],
+    ["Backend", "Node.js, Express.js, NestJS, Fastify, Flask, FastAPI"],
     ["Frontend", "React, Vue.js, Next.js, Tailwind CSS"],
+    ["Mobile & desktop", "Flutter, Electron, Tauri"],
     ["Data", "PostgreSQL, MongoDB, Redis"],
-    ["Cloud", "Azure, AWS, Docker, Nginx"],
+    ["Cloud", "Azure, AWS, DigitalOcean, Oracle Cloud, Cloudflare R2"],
+    ["DevOps", "GitHub Actions, Bitbucket Pipelines, Docker, Nginx, PM2, Linux"],
     ["Testing", "Jest, Mocha, Vitest, Playwright, pytest"],
 ];
 
@@ -236,4 +244,64 @@ export const timeline: { when: string; what: string; where: string }[] = [
     { when: "Sep 2021 – Dec 2022", what: "Software Engineer", where: "Nerddevs Ltd., Dhaka" },
     { when: "Mar 2019 – Aug 2021", what: "Software Engineer", where: "Sheraspace Ltd., Dhaka" },
     { when: "2014 – 2018", what: "B.Sc., Computer Science & Engineering", where: "BRAC University" },
+];
+
+// Private work, described by technology only.
+export const alsoBuilding =
+    "Native macOS apps in Swift, a cross-platform desktop app in Rust and Tauri, offline-first Flutter apps, and SaaS products on Fastify, PostgreSQL and Vue 3.";
+
+// ---------- infrastructure ----------
+
+export const pipeline: { step: string; text: string; tools: string }[] = [
+    { step: "Commit", text: "Every change goes through a pull request.", tools: "GitHub · Bitbucket" },
+    {
+        step: "Test",
+        text: "Lint, unit and end-to-end suites, run against real Postgres service containers.",
+        tools: "pytest · Jest · Playwright",
+    },
+    {
+        step: "Build",
+        text: "Web bundles, Docker images, signed Flutter and Rust/Tauri release builds.",
+        tools: "Docker · Flutter · Tauri",
+    },
+    {
+        step: "Deploy",
+        text: "SSH + PM2 reloads, S3 sync with CloudFront invalidation, Play Store uploads.",
+        tools: "GitHub Actions · Bitbucket Pipelines",
+    },
+    {
+        step: "Run",
+        text: "Nginx edges with automated SSL, Linux servers I administer, managed and self-hosted databases.",
+        tools: "Azure · AWS · DigitalOcean",
+    },
+];
+
+export const clouds: { name: string; note: string; items: string[] }[] = [
+    {
+        name: "Azure",
+        note: "Clinical data platform",
+        items: [
+            "Key Vault envelope encryption: an RSA key wraps the data key",
+            "Blob Storage",
+            "Functions",
+            "Azure ML endpoints",
+            "Ubuntu and NVIDIA GPU VMs",
+        ],
+    },
+    {
+        name: "AWS",
+        note: "EdTech and SaaS platforms",
+        items: ["EC2", "RDS", "S3 with tenant-scoped uploads", "CloudFront", "Multi-app production hosts"],
+    },
+    {
+        name: "DigitalOcean & more",
+        note: "Multi-tenant and own products",
+        items: ["Droplets", "Private VPC behind jump hosts", "Oracle Cloud (ARM)", "Cloudflare R2", "Firebase"],
+    },
+];
+
+export const infraStats: { value: string; label: string }[] = [
+    { value: "130+", label: "Tenant domains on automated SSL" },
+    { value: "4", label: "Cloud providers in production" },
+    { value: "300+", label: "API tests in one CI suite" },
 ];
