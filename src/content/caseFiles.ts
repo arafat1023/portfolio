@@ -109,7 +109,6 @@ export const caseFiles: CaseFile[] = [
         owned: [
             "Built tenant provisioning end to end: a TypeScript service that detects the domain pattern, renders the Nginx config, issues or reuses Let's Encrypt certificates, health-checks and rolls back on failure. Per-school subdomains and custom domains, with DNS verified before a site goes live.",
             "Built the Pro subscription flow: package registration, bKash payments, and provisioning that runs after payment, with DNS propagation handled by a background worker.",
-            "Connected the AI chat to the shared LLM gateway: chat history, per-project billing attribution, and free-credit replenishment over Redis pub/sub.",
             "Built live class comments on a Redis write buffer with a timed saver, and kept posting and reading working through a Redis outage.",
             "Shipped student-portal payments for courses and the online shop, quizzes and exams with leaderboards, YouTube playlist import, SMS credit pools with low-balance alerts, and push notifications.",
             "Moved tenant uploads from Cloudflare R2 to S3 behind CloudFront, under per-school prefixes.",
