@@ -83,7 +83,7 @@ export const caseFiles: CaseFile[] = [
         indexDomain: "LLM chat product & gateway",
         indexRole: "API architect",
         summary:
-            "A GPT-powered chat app that grew into the LLM gateway other Nerddevs products call, including Biddaan. The backend fronts several model providers, streams completions over Socket.IO, and checks token and credit limits before any provider is called.",
+            "A GPT-powered chat app that grew into the LLM gateway other Nerddevs products call. The backend fronts several model providers, streams completions over Socket.IO, and checks token and credit limits before any provider is called.",
         owned: [
             "Designed the REST APIs from OpenAPI specifications for type-safe client and server integration.",
             "Built the full admin dashboard: chatbot configuration, user management and analytics.",
